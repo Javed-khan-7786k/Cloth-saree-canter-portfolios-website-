@@ -23,6 +23,7 @@ import {
   LOOK_HOTSPOTS,
   MUSE_REELS,
   NAV_ITEMS,
+  PRICING_SECTION,
   RACK_CATEGORIES,
   RACK_ITEMS,
   RIGHT_MUSE_COLUMN,
@@ -156,6 +157,14 @@ export default function App() {
   const [wishOpen, setWishOpen] = useState(false);
   const [storeOpen, setStoreOpen] = useState(false);
   const [storeBooked, setStoreBooked] = useState(false);
+  const [adminOpen, setAdminOpen] = useState(false);
+  const [storeMeta, setStoreMeta] = useState({
+    brand: SITE_CONFIG.brand,
+    subBrand: SITE_CONFIG.subBrand,
+    phone: SITE_CONFIG.flagship.phone,
+  });
+  const [rackCatalog, setRackCatalog] = useState(RACK_ITEMS);
+  const [newRackItem, setNewRackItem] = useState({ name: '', price: '', cat: 'sarees' });
   const [toast, setToast] = useState('');
 
   // Curtain reveal & hero slides
@@ -202,8 +211,8 @@ export default function App() {
   }
 
   useEffect(() => {
-    const t1 = setTimeout(() => setCurtainOpen(true), 220);
-    const t2 = setTimeout(() => setCurtainVisible(false), 1500);
+    const t1 = setTimeout(() => setCurtainOpen(true), 120);
+    const t2 = setTimeout(() => setCurtainVisible(false), 750);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
@@ -348,10 +357,10 @@ export default function App() {
 
   // Rack computed
   const filteredRack = useMemo(
-    () => RACK_ITEMS.filter((it) => it.cats.includes(rackCat)),
-    [rackCat]
+    () => rackCatalog.filter((it) => it.cats.includes(rackCat)),
+    [rackCat, rackCatalog]
   );
-  const activeRackItem = activeRackId ? RACK_ITEMS.find((x) => x.id === activeRackId) : null;
+  const activeRackItem = activeRackId ? rackCatalog.find((x) => x.id === activeRackId) : null;
 
   function stepRackItem(delta) {
     if (!activeRackItem) return;
@@ -424,8 +433,8 @@ export default function App() {
         <nav className={`nool-nav ${scrolled ? 'scrolled' : ''}`} aria-label="Main navigation">
           <a href="#home" className="nool-logo">
             <LotusCrest />
-            <span className="nool-logo-word">{SITE_CONFIG.brand}</span>
-            <span className="nool-logo-sub">{SITE_CONFIG.subBrand}</span>
+            <span className="nool-logo-word">{storeMeta.brand}</span>
+            <span className="nool-logo-sub">{storeMeta.subBrand}</span>
           </a>
 
           <div className="nool-nav-links">
@@ -1254,6 +1263,49 @@ export default function App() {
             </div>
           </div>
         </section> */}
+        {/* 11. STATIC PRICING FOR STORE BUYERS */}
+        <section className="pricing-section" id="pricing">
+          <div className="pricing-inner">
+            <div className="pricing-head">
+              <div className="eyebrow centered">{PRICING_SECTION.eyebrow}</div>
+              <h2>
+                {PRICING_SECTION.titleStart}
+                <span>{PRICING_SECTION.titleAccent}</span>
+              </h2>
+              <p>{PRICING_SECTION.subtitle}</p>
+            </div>
+            <div className="pricing-grid">
+              {PRICING_SECTION.plans.map((plan, idx) => (
+                <article
+                  key={plan.id}
+                  className={`pricing-card ${idx === 1 ? 'featured' : ''}`}
+                >
+                  {plan.badge && <span className="pricing-badge">{plan.badge}</span>}
+                  <h3>{plan.name}</h3>
+                  <div className="pricing-price">{plan.price}</div>
+                  <div className="pricing-period">{plan.period}</div>
+                  <ul className="pricing-features">
+                    {plan.features.map((f, i) => (
+                      <li key={i}>{f}</li>
+                    ))}
+                  </ul>
+                  <button
+                    type="button"
+                    className="bridal-cart-btn"
+                    style={{ width: '100%' }}
+                    onClick={() => {
+                      setStoreBooked(false);
+                      setStoreOpen(true);
+                      showToast(`Selected ${plan.name} (${plan.price})`);
+                    }}
+                  >
+                    {plan.cta}
+                  </button>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* Footer */}
@@ -1304,6 +1356,9 @@ export default function App() {
             </a>
             <a href="#rack" onClick={(e) => { e.preventDefault(); setStoreOpen(true); }}>
               Book Store Visit
+            </a>
+            <a href="#admin" onClick={(e) => { e.preventDefault(); setAdminOpen(true); }}>
+              Store Admin Panel
             </a>
           </div>
         </div>
@@ -1585,6 +1640,103 @@ export default function App() {
                   Watch Reel on Instagram ↗
                 </a>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Store Admin Panel Modal */}
+      {adminOpen && (
+        <div className="modal-center-backdrop" onClick={() => setAdminOpen(false)}>
+          <div className="admin-modal-card" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Store Admin Panel">
+            <button
+              type="button"
+              className="circle-arrow-btn"
+              style={{ position: 'absolute', top: 18, right: 18 }}
+              onClick={() => setAdminOpen(false)}
+              aria-label="Close admin panel"
+            >
+              <X size={16} />
+            </button>
+            <div className="eyebrow">STORE ADMIN PANEL</div>
+            <h3 style={{ margin: '6px 0 4px' }}>Manage Store & Catalog</h3>
+            <div className="admin-form-grid">
+              <input
+                type="text"
+                value={storeMeta.brand}
+                placeholder="Store Brand Name"
+                onChange={(e) => setStoreMeta((m) => ({ ...m, brand: e.target.value }))}
+              />
+              <input
+                type="text"
+                value={storeMeta.subBrand}
+                placeholder="Store Tagline"
+                onChange={(e) => setStoreMeta((m) => ({ ...m, subBrand: e.target.value }))}
+              />
+              <input
+                type="text"
+                value={storeMeta.phone}
+                placeholder="Phone Number"
+                onChange={(e) => setStoreMeta((m) => ({ ...m, phone: e.target.value }))}
+              />
+            </div>
+
+            <h4 style={{ margin: '12px 0 8px' }}>Add Product to Rack</h4>
+            <form
+              className="admin-form-grid"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!newRackItem.name || !newRackItem.price) return;
+                const created = {
+                  id: `rack-${Date.now()}`,
+                  name: newRackItem.name.toUpperCase(),
+                  price: Number(newRackItem.price),
+                  cats: ['all', newRackItem.cat],
+                  img: '/images/rack-saree-gold.webp',
+                  fabric: 'Added via Store Admin',
+                  note: 'Live catalog item added from Admin Panel.',
+                  stock: 'In stock',
+                };
+                setRackCatalog((prev) => [created, ...prev]);
+                setNewRackItem({ name: '', price: '', cat: 'sarees' });
+                showToast(`Added ${created.name} to Rack`);
+              }}
+            >
+              <input
+                type="text"
+                placeholder="Product Name (e.g. Bridal Banarasi Saree)"
+                value={newRackItem.name}
+                onChange={(e) => setNewRackItem((p) => ({ ...p, name: e.target.value }))}
+                required
+              />
+              <input
+                type="number"
+                placeholder="Price (INR)"
+                value={newRackItem.price}
+                onChange={(e) => setNewRackItem((p) => ({ ...p, price: e.target.value }))}
+                required
+              />
+              <button type="submit" className="bridal-cart-btn">Add Product</button>
+            </form>
+
+            <h4 style={{ margin: '12px 0 6px' }}>Rack Inventory ({rackCatalog.length})</h4>
+            <div className="admin-items-list">
+              {rackCatalog.map((item) => (
+                <div key={item.id} className="admin-item-row">
+                  <span><strong>{item.name}</strong> · {fmtINR(item.price)}</span>
+                  <button
+                    type="button"
+                    className="tiny-icon-btn"
+                    aria-label={`Delete ${item.name}`}
+                    onClick={() => {
+                      setRackCatalog((prev) => prev.filter((x) => x.id !== item.id));
+                      showToast(`Removed ${item.name}`);
+                    }}
+                  >
+                    <Trash2 size={14} />
+                  </button>
+                </div>
+              ))}
             </div>
           </div>
         </div>
