@@ -14,7 +14,7 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-// import SilkWeaveCanvas from './SilkWeaveCanvas.jsx';
+import SilkWeaveCanvas from './SilkWeaveCanvas.jsx';
 import {
   BRIDAL_CARDS,
   DEVOTION_SECTION,
@@ -175,7 +175,7 @@ export default function App() {
   const lookDragStart = useRef(null);
 
   // The Rack
-  const [rackCat, setRackCat] = useState('silk');
+  const [rackCat, setRackCat] = useState('sarees');
   const [hoveredHanger, setHoveredHanger] = useState(RACK_ITEMS[0]);
   const [activeRackId, setActiveRackId] = useState(null);
   const [rackSide, setRackSide] = useState('front');
@@ -325,8 +325,8 @@ export default function App() {
   const lookPieces = useMemo(() => {
     const l = currentLook;
     return [
-      { id: `${l.id}-saree`, brand: 'NOOLAM · SAREE', name: l.saree.name, price: l.saree.price, img: l.saree.img },
-      { id: `${l.id}-blouse`, brand: 'NOOLAM · BLOUSE', name: l.blouse.name, price: l.blouse.price, img: l.blouse.img },
+      { id: `${l.id}-saree`, brand: `${SITE_CONFIG.brand} · SAREE`, name: l.saree.name, price: l.saree.price, img: l.saree.img },
+      { id: `${l.id}-blouse`, brand: `${SITE_CONFIG.brand} · BLOUSE`, name: l.blouse.name, price: l.blouse.price, img: l.blouse.img },
       ...l.jewelry.map((j) => ({ id: `${l.id}-${j.key}`, ...j })),
     ];
   }, [currentLook]);
@@ -534,15 +534,13 @@ export default function App() {
           <div className="moods-container">
             <div className="moods-head" data-reveal>
               <div>
-                <div className="eyebrow">THE NOOLAM ARCHIVE</div>
+                <div className="eyebrow">{SECTION_COPY.moods.eyebrow}</div>
                 <h2>
-                  Six Moods. <span className="gradient-text">Timeless Drapes</span>
+                  {SECTION_COPY.moods.titleStart}
+                  <span className="gradient-text">{SECTION_COPY.moods.titleAccent}</span>
                 </h2>
               </div>
-              <p>
-                Woven by hand, worn for a lifetime. Six silk stories, from quiet mornings to festive
-                evenings.
-              </p>
+              <p>{SECTION_COPY.moods.subtitle}</p>
             </div>
             <div className="moods-grid">
               {SIX_MOODS.map((m) => (
@@ -773,12 +771,10 @@ export default function App() {
         <section className="pick-section" id="pick-silk">
           <div className="pick-head">
             <h2>
-              Pick a <span>Silk</span>
+              {SECTION_COPY.pickSilk.titleStart}
+              <span>{SECTION_COPY.pickSilk.titleAccent}</span>
             </h2>
-            <p>
-              Tilt a card, press it, poke the silk. Hit <span className="plus-inline">+</span> to
-              drop a saree into your bag.
-            </p>
+            <p>{SECTION_COPY.pickSilk.subtitle}</p>
           </div>
           <div className="silk-arc-track">
             {SILK_CARDS.map((card, i) => (
@@ -797,9 +793,10 @@ export default function App() {
         {/* 5. THE RACK */}
         <section className="rack-section" id="rack">
           <div className="rack-header">
-            <div className="eyebrow centered">THE COLLECTION</div>
+            <div className="eyebrow centered">{SECTION_COPY.rack.eyebrow}</div>
             <h2>
-              Every silk, <span className="gradient-text">on the rail.</span>
+              {SECTION_COPY.rack.titleStart}
+              <span className="gradient-text">{SECTION_COPY.rack.titleAccent}</span>
             </h2>
           </div>
 
@@ -937,9 +934,10 @@ export default function App() {
             </div>
 
             <div className="muse-film-center">
-              <div className="eyebrow centered">THE MUSE FILM</div>
+              <div className="eyebrow centered">{SECTION_COPY.museFilm.eyebrow}</div>
               <h2>
-                Feel the <span className="gradient-text">drape</span>
+                {SECTION_COPY.museFilm.titleStart}
+                <span className="gradient-text">{SECTION_COPY.museFilm.titleAccent}</span>
               </h2>
               <div className="gold-frame-box">
                 <span className="corner-bracket cb-tl" />
@@ -948,8 +946,8 @@ export default function App() {
                 <span className="corner-bracket cb-br" />
                 <div className="film-viewport">
                   <img
-                    src="/images/muse-film-poster.jpg"
-                    alt="NOOLAM Muse film still — woman in crimson Kanjivaram silk saree listening to music"
+                    src={SECTION_COPY.museFilm.posterImg}
+                    alt={SECTION_COPY.museFilm.posterAlt}
                   />
                   <button
                     type="button"
@@ -988,16 +986,14 @@ export default function App() {
         <section className="reels-section" id="reels">
           <div className="reels-head">
             <div>
-              <div className="eyebrow">THE MUSE REELS</div>
+              <div className="eyebrow">{SECTION_COPY.reels.eyebrow}</div>
               <h2>
-                Silk, <span className="gradient-text">in motion.</span>
+                {SECTION_COPY.reels.titleStart}
+                <span className="gradient-text">{SECTION_COPY.reels.titleAccent}</span>
               </h2>
             </div>
             <div className="reels-head-right">
-              <p>
-                Five drapes filmed the way they are lived in — lamp rooms, temple lanes, a morning
-                by the sea. Tap the centre reel to watch it full screen, with sound.
-              </p>
+              <p>{SECTION_COPY.reels.subtitle}</p>
               <div className="reels-controls">
                 <button
                   type="button"
@@ -1164,7 +1160,7 @@ export default function App() {
         </section>
 
         {/* 10. THREE SILKS, ONE WEAVE (SEER VARISAI) */}
-        <section className="weave-section" id="weave">
+        {/* <section className="weave-section" id="weave">
           <div className="weave-inner">
             <div className="weave-top-bar">
               <span>{SEER_VARISAI_DATA.leftLabel}</span>
@@ -1182,9 +1178,9 @@ export default function App() {
               </h2>
             </div>
 
-            {/* <div className="weave-ribbon-stage" aria-hidden="true">
+            <div className="weave-ribbon-stage" aria-hidden="true">
               <SilkWeaveCanvas silks={selectedWeaveSilks} />
-            </div> */}
+            </div>
 
             <div className="weave-controls-grid">
               <div className="weave-slot-list">
@@ -1255,7 +1251,7 @@ export default function App() {
               </div>
             </div>
           </div>
-        </section>
+        </section> */}
       </main>
 
       {/* Footer */}
@@ -1294,10 +1290,19 @@ export default function App() {
             ))}
           </div>
           <div>
-            <h4>CLIENT CARE</h4>
-            <a href="#rack" onClick={(e) => { e.preventDefault(); setStoreOpen(true); }}>Book a Loom Visit</a>
-            <a href="#rack" onClick={(e) => { e.preventDefault(); showToast(SITE_CONFIG.flagship.silkMarkToast); }}>Silk-Mark Authenticity</a>
-            <p>{SITE_CONFIG.flagship.phone}</p>
+            <h4>CONNECT & VISIT</h4>
+            <a href={SITE_CONFIG.instagramUrl} target="_blank" rel="noreferrer">
+              Instagram · {SITE_CONFIG.handle}
+            </a>
+            <a href={SITE_CONFIG.threadsUrl} target="_blank" rel="noreferrer">
+              Threads · {SITE_CONFIG.handle}
+            </a>
+            <a href={`tel:${SITE_CONFIG.flagship.phoneRaw}`}>
+              Call · {SITE_CONFIG.flagship.phone}
+            </a>
+            <a href="#rack" onClick={(e) => { e.preventDefault(); setStoreOpen(true); }}>
+              Book Store Visit
+            </a>
           </div>
         </div>
         <div className="nool-footer-bottom">
@@ -1516,27 +1521,24 @@ export default function App() {
             >
               <X size={16} />
             </button>
-            <div className="eyebrow">PRIVATE SHOWROOM</div>
-            <h3>{storeBooked ? 'Appointment Requested' : 'Visit the Store'}</h3>
+            <div className="eyebrow">{SECTION_COPY.storeModal.eyebrow}</div>
+            <h3>{storeBooked ? SECTION_COPY.storeModal.confirmTitle : SECTION_COPY.storeModal.title}</h3>
             {storeBooked ? (
-              <p>
-                Our Kanchipuram draping stylist will welcome you with fresh jasmine tea and your
-                shortlisted silks. See you soon!
-              </p>
+              <p>{SECTION_COPY.storeModal.confirmText}</p>
             ) : (
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
                   setStoreBooked(true);
-                  showToast('Private showroom appointment requested');
+                  showToast('Store visit appointment requested');
                 }}
               >
-                <p>Book a quiet one-on-one bridal or heirloom silk viewing at our flagship showroom.</p>
+                <p>{SECTION_COPY.storeModal.subtitle}</p>
                 <input type="text" placeholder="Your full name" required />
                 <input type="tel" placeholder="Phone number (+91 ...)" required />
                 <input type="date" required />
                 <button type="submit" className="bridal-cart-btn" style={{ width: '100%', marginTop: 6 }}>
-                  Confirm Showroom Visit
+                  Confirm Store Visit
                 </button>
               </form>
             )}
@@ -1570,6 +1572,17 @@ export default function App() {
               <p style={{ fontSize: 13, marginTop: 8, opacity: 0.92, lineHeight: 1.45 }}>
                 “{reelModal.quote}”
               </p>
+              {reelModal.instagramUrl && (
+                <a
+                  href={reelModal.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bridal-cart-btn"
+                  style={{ display: 'inline-flex', marginTop: 12, textDecoration: 'none' }}
+                >
+                  Watch Reel on Instagram ↗
+                </a>
+              )}
             </div>
           </div>
         </div>
