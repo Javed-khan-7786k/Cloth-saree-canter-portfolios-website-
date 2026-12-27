@@ -429,9 +429,9 @@ export default function App() {
       )}
 
       {/* Floating Glass Pill Navbar */}
-      <header className="nool-nav-wrap">
-        <nav className={`nool-nav ${scrolled ? 'scrolled' : ''}`} aria-label="Main navigation">
-          <a href="#home" className="nool-logo">
+      <header className="nool-nav-wrap w-full ">
+        <nav className={`nool-nav flex justify-center ${scrolled ? 'scrolled' : ''}`} aria-label="Main navigation">
+          <a href="#home" className="nool-logo ">
             <LotusCrest />
             <span className="nool-logo-word">{storeMeta.brand}</span>
             <span className="nool-logo-sub">{storeMeta.subBrand}</span>
@@ -462,24 +462,37 @@ export default function App() {
               <span>Visit the Store</span>
               <span className="arrow-disc"><ArrowRight size={15} /></span>
             </button>
-            <button type="button" className="nool-burger" aria-label="Open menu" onClick={() => setMobileOpen((o) => !o)}>
+            <button
+              type="button"
+              className={`nool-burger ${mobileOpen ? 'open' : ''}`}
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileOpen}
+              onClick={() => setMobileOpen((o) => !o)}
+            >
               {mobileOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </nav>
 
-        {mobileOpen && (
-          <div className="nool-mobile-menu">
-            {NAV_ITEMS.map((item) => (
-              <a key={item.id} href={item.href} onClick={() => setMobileOpen(false)}>
-                {item.label}
-              </a>
-            ))}
-            <button type="button" onClick={() => { setMobileOpen(false); setStoreOpen(true); }}>
-              {SITE_CONFIG.visitButtonLabel} →
-            </button>
-          </div>
-        )}
+        <div className={`nool-mobile-menu ${mobileOpen ? 'open' : ''}`} aria-hidden={!mobileOpen}>
+          {NAV_ITEMS.map((item, idx) => (
+            <a
+              key={item.id}
+              href={item.href}
+              style={{ transitionDelay: mobileOpen ? `${idx * 35}ms` : '0ms' }}
+              onClick={() => setMobileOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
+          <button
+            type="button"
+            style={{ transitionDelay: mobileOpen ? `${NAV_ITEMS.length * 35}ms` : '0ms' }}
+            onClick={() => { setMobileOpen(false); setStoreOpen(true); }}
+          >
+            {SITE_CONFIG.visitButtonLabel} →
+          </button>
+        </div>
       </header>
 
       <main>

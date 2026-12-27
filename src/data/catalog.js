@@ -669,7 +669,7 @@ export const PRICING_SECTION = {
     {
       id: 'plan-starter',
       name: 'Starter Store',
-      price: '₹9,999',
+      price: '₹4,999',
       period: 'One-time setup',
       badge: '',
       features: [
@@ -683,7 +683,7 @@ export const PRICING_SECTION = {
     {
       id: 'plan-pro',
       name: 'Pro Showroom + Admin',
-      price: '₹19,999',
+      price: '₹9,999',
       period: 'One-time setup',
       badge: 'MOST POPULAR',
       features: [
@@ -697,7 +697,7 @@ export const PRICING_SECTION = {
     {
       id: 'plan-enterprise',
       name: 'Flagship Enterprise',
-      price: '₹34,999',
+      price: '₹19,999',
       period: 'One-time setup',
       badge: '',
       features: [

@@ -264,10 +264,12 @@ button {
   backdrop-filter: blur(18px);
   border: 1px solid rgba(229, 190, 106, 0.4);
   border-radius: 22px;
-  padding: 14px;
+  padding: 10px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 7px;
+
+  letter-spacing: 3px;
 }
 
 .nool-mobile-menu a,
@@ -3173,6 +3175,58 @@ body::-webkit-scrollbar {
   .admin-form-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.nool-burger {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+}
+
+.nool-burger.open {
+  transform: rotate(90deg) scale(1.05);
+}
+
+.nool-mobile-menu {
+  width: min(100%, calc(100vw - 28px));
+  margin: 10px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.98);
+  pointer-events: none;
+  transition:
+    max-height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.35s ease;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.nool-mobile-menu.open {
+  max-height: 540px;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  padding-top: 14px !important;
+  padding-bottom: 18px !important;
+}
+
+.nool-mobile-menu a,
+.nool-mobile-menu button {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nool-mobile-menu.open a,
+.nool-mobile-menu.open button {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
