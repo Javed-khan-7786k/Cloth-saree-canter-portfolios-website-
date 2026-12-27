@@ -116,7 +116,7 @@ function SilkTiltCard({ card, idx, liked, onToggleLike, onAdd }) {
       onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
     >
       <div className="silk-card-title">{card.title}</div>
-      <img src={card.img} alt={card.title} className="silk-card-model" />
+      <img src={card.img} alt={card.title} className="silk-card-model" loading="lazy" decoding="async" />
       <button
         type="button"
         className={`silk-card-heart ${liked ? 'liked' : ''}`}
@@ -480,6 +480,8 @@ export default function App() {
             src={activeHero.img}
             alt={activeHero.alt}
             className="nool-hero-bg"
+            fetchPriority="high"
+            decoding="async"
           />
           <div className="nool-hero-scrim" aria-hidden="true" />
 
@@ -840,7 +842,7 @@ export default function App() {
                     setShowAvail(false);
                   }}
                 >
-                  <img src={item.img} alt={item.name} />
+                  <img src={item.img} alt={item.name} loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>
@@ -1108,7 +1110,7 @@ export default function App() {
                   onClick={() => setBridalIdx(i)}
                   aria-label={card.name}
                 >
-                  <img src={card.img} alt={card.name} />
+                  <img src={card.img} alt={card.name} loading="lazy" decoding="async" />
                   {card.discount && <span className="bridal-discount">{card.discount}</span>}
                 </button>
               );
@@ -1420,7 +1422,7 @@ export default function App() {
               ) : (
                 bag.map((item) => (
                   <div key={item.id} className="drawer-item">
-                    <img src={item.img} alt={item.name} />
+                    <img src={item.img} alt={item.name} loading="lazy" decoding="async" />
                     <div>
                       <strong>{item.name}</strong>
                       <small>{fmtINR(item.price)}</small>
