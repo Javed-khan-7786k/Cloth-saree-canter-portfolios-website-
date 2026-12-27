@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.playwright-mcp/
+*.zip
+*.mp4
+*_frames/
+app_*.png
+.DS_Store
+Thumbs.db
