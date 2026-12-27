@@ -264,11 +264,9 @@ button {
   backdrop-filter: blur(18px);
   border: 1px solid rgba(229, 190, 106, 0.4);
   border-radius: 22px;
-  padding: 10px;
+  /* padding: 10px; */
   display: flex;
   flex-direction: column;
-  gap: 7px;
-
   letter-spacing: 3px;
 }
 
